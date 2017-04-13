@@ -1,5 +1,0 @@
- - Using RxJava
- - Using RxJava 2
- - Using Client
- - Jersey configuration
- - Dropwizard configuration
