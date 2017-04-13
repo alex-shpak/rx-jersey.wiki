@@ -17,7 +17,7 @@ Update your resource, see example:
 public class HelloResource {
 
     @GET
-    public Maybe<HelloEntity> getAsync() {
+    public Single<HelloEntity> getAsync() {
         return Maybe.just(new HelloEntity());
     }
 
