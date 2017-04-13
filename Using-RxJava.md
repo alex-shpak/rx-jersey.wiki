@@ -31,7 +31,7 @@ public class HelloResource {
 ## Inteceptor
 You can use RxJava enabled interceptors
 ```java
-public class HeaderInterceptor implements ObservableRequestInterceptor<Void> {
+public class SimpleInterceptor implements ObservableRequestInterceptor<Void> {
     public Observable<Void> intercept(ContainerRequestContext requestContext) {
         return Observable.empty();
     }
