@@ -2,4 +2,4 @@
  - [Using RxJava 2](/alex-shpak/rx-jersey/wiki/Using-RxJava-2)
  - Using Client
  - Jersey configuration
- - Dropwizard configuration
+ - [Dropwizard configuration](/alex-shpak/rx-jersey/wiki/Dropwizard-configuration)
