@@ -4,7 +4,9 @@ Use provided `RxJerseyBundle`
 ```java
 @Override
 public void initialize(Bootstrap<RxJerseyConfiguration> bootstrap) {
-    bootstrap.addBundle(new RxJerseyBundle(configuration -> configuration.getHttpClientConfiguration()));
+    bootstrap.addBundle(new RxJerseyBundle(configuration ->
+            configuration.getHttpClientConfiguration()
+    ));
 }
 ```
 
