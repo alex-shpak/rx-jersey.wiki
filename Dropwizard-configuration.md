@@ -1,4 +1,4 @@
-### Configuring dropwizard
+## Configuring dropwizard
 
 Use provided `RxJerseyBundle`
 ```java
