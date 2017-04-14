@@ -4,9 +4,10 @@ Use provided `RxJerseyBundle`
 ```java
 @Override
 public void initialize(Bootstrap<RxJerseyConfiguration> bootstrap) {
-    bootstrap.addBundle(new RxJerseyBundle(configuration ->
-            configuration.getHttpClientConfiguration()
-    ));
+    bootstrap.addBundle(new RxJerseyBundle()
+            .setClientConfigurationProvider(configuration-> configuration.getHttpClientConfiguration())
+            .register(HeaderInterceptor.class)
+    );
 }
 ```
 
@@ -29,4 +30,6 @@ public void run(RxJerseyConfiguration configuration, Environment environment) th
     jersey.register(rxJerseyServerFeature);
     jersey.register(rxJerseyClientFeature);
 }
-``` 
+```
+
+[See example](https://github.com/alex-shpak/rx-jersey/tree/master/example) for more information
