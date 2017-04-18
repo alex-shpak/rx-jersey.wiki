@@ -1,5 +1,5 @@
 ## Jersey Server
-register `RxJerseyServerFeature` in `resourceConfig`
+Register `RxJerseyServerFeature` in `resourceConfig`
 ```java
 resourceConfig.register(RxJerseyServerFeature.class);
 ```
