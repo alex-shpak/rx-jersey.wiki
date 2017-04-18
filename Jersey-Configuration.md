@@ -1,4 +1,4 @@
-## Simplest configuration
+## Simple configuration
 ```java
 resourceConfig.register(RxJerseyServerFeature.class);
 resourceConfig.register(RxJerseyClientFeature.class);
