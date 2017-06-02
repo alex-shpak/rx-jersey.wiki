@@ -18,7 +18,7 @@ public class HelloResource {
 
     @GET
     public Single<HelloEntity> getAsync() {
-        return Maybe.just(new HelloEntity());
+        return Single.just(new HelloEntity());
     }
 
 
