@@ -5,7 +5,7 @@ Use provided `RxJerseyBundle`
 @Override
 public void initialize(Bootstrap<RxJerseyConfiguration> bootstrap) {
     bootstrap.addBundle(new RxJerseyBundle()
-            .setClientConfigurationProvider(configuration-> configuration.getHttpClientConfiguration())
+            .setClientConfigurationProvider(config -> ((RxJerseyConfiguration) config).client)
             .register(HeaderInterceptor.class)
     );
 }
@@ -17,9 +17,9 @@ public void run(RxJerseyConfiguration configuration, Environment environment) th
     JerseyEnvironment jersey = environment.jersey();
 
     Client client = new JerseyClientBuilder(environment)
-            .using(configuration.getHttpClientConfiguration())
+            .using(configuration.client)
             .using(new GrizzlyConnectorProvider())
-            .buildRx(RxJerseyClientFeature.RX_JERSEY_CLIENT_NAME, RxObservableInvoker.class);
+            .buildRx("Client", RxObservableInvoker.class);
 
     RxJerseyServerFeature rxJerseyServerFeature = new RxJerseyServerFeature()
             .register(HeaderInterceptor.class);
