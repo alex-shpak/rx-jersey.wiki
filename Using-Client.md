@@ -2,20 +2,23 @@
 
 Register Jersey feature
 ```java
-RxJerseyClientFeature rxJerseyClientFeature = new RxJerseyClientFeature();
-rxJerseyClientFeature.register(client)
+RxJerseyClientFeature rxJerseyClientFeature = new RxJerseyClientFeature()
+        .register(client); //should be non-blocking client implementation
 resourceConfig.register(rxJerseyClientFeature);
 ```
 Default client will be used if not provided
 
 ## Proxy client
-You can inject proxy client with `@Remote` annotation
+You can inject proxy client with `@Remote` annotation, in addition you can inject `WebTarget` or `RxWebTarget`
 ```java
 @Path("/example/")
 public class GithubResource {
 
     @Remote("https://api.github.com/")
     private GithubApi githubApi;
+
+    @Remote("https://api.github.com/")
+    private WebTarget webTarget;
 
     @GET
     @Path("github")
@@ -25,4 +28,9 @@ public class GithubResource {
 }
 ```
 
-You can use relative path as annotation value. For example if your root path is `/app/` then `@Remote("/endpoint/")` will point client to `/app/endpoint/`
+Below is example of URL merging based on `@Remote` annotation value
+
+| Annotation Value              | Jersey Context Path         | Result URL                   |
+| ----------------------------- | --------------------------- | ---------------------------- |
+| @Remote("http://example.com") | http://baseurl.com/resource | http://example.com/          |
+| @Remote("/resource/")         | http://baseurl.com/some     | http://baseurl.com/resource/ |
