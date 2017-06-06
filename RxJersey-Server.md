@@ -32,6 +32,7 @@ public class HelloResource {
 You can use RxJava enabled interceptors
 
 #### RxJava
+Result of such interceptor will be ignored
 ```java
 public class SimpleInterceptor implements ObservableRequestInterceptor<Void> {
     public Observable<Void> intercept(ContainerRequestContext requestContext) {
