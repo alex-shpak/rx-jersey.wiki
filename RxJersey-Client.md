@@ -11,7 +11,7 @@ Default client with Grizzly connector will be used if not provided
 ### With RxJava
 Supported types are `Observable`, `Single`, `Completable`
 
-### With RxJava2
+### With RxJava 2
 Supported types are `Flowable`, `Observable`, `Maybe`, `Single`, `Completable`
 
 
@@ -40,11 +40,19 @@ You can use `WebResourceFactory` from `net.winterly.rxjersey.client` package in 
 
 #### RxJava
 ```java
-WebResourceFactory.newResource(ResourceInterface.class, rxWebTarget, new ObservableClientMethodInvoker());
+WebResourceFactory.newResource(
+        ResourceInterface.class,
+        rxWebTarget,
+        new ObservableClientMethodInvoker()
+);
 ```
 #### RxJava 2
 ```java
-WebResourceFactory.newResource(ResourceInterface.class, webTarget, new FlowableClientMethodInvoker());
+WebResourceFactory.newResource(
+        ResourceInterface.class,
+        webTarget,
+        new FlowableClientMethodInvoker()
+);
 ```
 
 ## Url resolving
